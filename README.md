@@ -13,6 +13,16 @@ This helps in understanding how different cloud providers approach serverless ar
 ### Overview
 Azure Functions is a serverless compute service that allows developers to execute code in response to events without provisioning or managing servers. It supports event-driven execution and automatically scales based on demand. The closest equivalents are AWS Lambda and Google Cloud Functions, which follow a similar execution model but differ in implementation details and integrations.
 
+### Comparison Table
+
+| Aspect      | Azure Functions                         | AWS Lambda                         | GCP Cloud Functions              |
+|------------|----------------------------------------|-----------------------------------|----------------------------------|
+| Triggers    | HTTP, Timer, Queue, Event Grid         | API Gateway, S3, DynamoDB         | HTTP, Pub/Sub, Storage           |
+| Bindings    | Built-in bindings                      | No native bindings                | Limited bindings                 |
+| Integration | Strong with Azure services             | Strong with AWS services          | Moderate                         |
+| Monitoring  | Application Insights                   | CloudWatch                        | Cloud Logging                    |
+| Pricing     | Pay per execution                      | Pay per execution                 | Pay per execution                |
+
 ### Core Features
 Azure Functions supports multiple triggers such as:
 - HTTP requests  
@@ -59,7 +69,15 @@ Azure Functions is ideal for rapid development and integration-heavy application
 
 ### Overview
 Durable Functions is an extension of Azure Functions that enables stateful workflows in a serverless environment. It allows developers to implement patterns such as chaining, fan-out, and fan-in while maintaining execution state. The closest equivalents are AWS Step Functions and Google Cloud Workflows.
+### Comparison Table
 
+| Aspect            | Durable Functions        | AWS Step Functions     | GCP Workflows        |
+|------------------|--------------------------|------------------------|----------------------|
+| Workflow Type     | Code-based orchestration | State machine          | Workflow-based       |
+| State Management  | Built-in                 | Managed                | Managed              |
+| Integration       | Azure services           | AWS services           | GCP services         |
+| Monitoring        | Application Insights     | CloudWatch             | Cloud Monitoring     |
+| Pricing           | Execution-based          | State transitions      | Execution-based      |
 ### Core Features
 - Workflow orchestration using code  
 - State management and checkpoints  
@@ -100,7 +118,15 @@ Durable Functions is best suited for developers already working within Azure. AW
 
 ### Overview
 Azure Logic Apps is a serverless workflow automation service that allows users to design workflows using a visual interface. It is commonly used for business process automation and integration scenarios. The equivalents are AWS Step Functions and Google Cloud Workflows.
+### Comparison Table
 
+| Aspect       | Logic Apps        | AWS                | GCP                |
+|--------------|------------------|--------------------|--------------------|
+| Interface    | Visual designer  | Limited UI         | Limited UI         |
+| Connectors   | Large number     | Many               | Moderate           |
+| Integration  | Strong           | Strong             | Moderate           |
+| Monitoring   | Azure Monitor    | CloudWatch         | Cloud Monitoring   |
+| Pricing      | Per action       | Per execution      | Per execution      |
 ### Core Features
 - Drag-and-drop workflow builder  
 - Hundreds of connectors  
@@ -142,6 +168,15 @@ Logic Apps is best for business automation and integration scenarios. AWS and GC
 ### Overview
 Azure Service Bus is a messaging service that enables reliable communication between distributed systems using queues and topics. AWS equivalents are Amazon SQS and Amazon SNS, while GCP equivalent is Google Cloud Pub/Sub.
 
+### Comparison Table
+
+| Aspect            | Service Bus        | AWS SQS/SNS        | GCP Pub/Sub        |
+|------------------|-------------------|--------------------|--------------------|
+| Messaging Model   | Queue and Topic   | Queue and Pub/Sub  | Pub/Sub            |
+| Ordering          | Supported         | Limited            | Supported          |
+| Integration       | Azure services    | AWS services       | GCP services       |
+| Monitoring        | Azure Monitor     | CloudWatch         | Cloud Monitoring   |
+| Pricing           | Per message       | Per request        | Per message        |
 ### Core Features
 - Queues and topics  
 - Message ordering  
@@ -176,7 +211,15 @@ Azure Service Bus is best for enterprise messaging. AWS provides flexibility but
 
 ### Overview
 Azure Event Grid is an event routing service used for building event-driven architectures. It allows services to react to events in real time. The equivalents are Amazon EventBridge and Google Eventarc.
+### Comparison Table
 
+| Aspect         | Event Grid        | EventBridge       | Eventarc          |
+|----------------|------------------|-------------------|-------------------|
+| Event Routing  | Yes              | Yes               | Yes               |
+| Filtering      | Yes              | Yes               | Yes               |
+| Integration    | Azure services   | AWS services      | GCP services      |
+| Monitoring     | Azure Monitor    | CloudWatch        | Cloud Monitoring  |
+| Pricing        | Per event        | Per event         | Per event         |
 ### Core Features
 - Event routing  
 - Filtering  
@@ -216,7 +259,15 @@ GCP Eventarc is simpler and suitable for lightweight use cases.
 
 ### Overview
 Azure Event Hubs is a big data streaming platform used for ingesting large volumes of data in real time. The equivalents are Amazon Kinesis and Google Cloud Pub/Sub.
+### Comparison Table
 
+| Aspect       | Event Hubs        | Kinesis            | GCP Pub/Sub        |
+|--------------|------------------|--------------------|--------------------|
+| Streaming    | Yes              | Yes                | Yes                |
+| Throughput   | High             | High               | High               |
+| Integration  | Azure analytics  | AWS analytics      | BigQuery           |
+| Monitoring   | Azure Monitor    | CloudWatch         | Cloud Monitoring   |
+| Pricing      | Throughput-based | Shard-based        | Usage-based        |
 ### Core Features
 - High-throughput streaming  
 - Kafka compatibility  
